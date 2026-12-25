@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Ayush — 3D Interactive Portfolio</title>
+    <meta
+      name="description"
+      content="Drivable 3D interactive portfolio for Ayush — 15-year-old Linux Customizer, Cybersecurity Learner, and Short-form Tech Creator from India."
+    />
+    <meta name="theme-color" content="#181412" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <canvas id="webgl-canvas" aria-label="Ayush 3D Interactive Drivable Portfolio"></canvas>
+
+    <!-- Minimal Warm-Charcoal Preloader -->
+    <div id="preloader" class="preloader" role="status" aria-live="polite">
+      <div class="preloader-inner">
+        <h1 class="preloader-title">AYUSH</h1>
+        <p class="preloader-label">My Portfolio</p>
+        <p class="preloader-handle">laustor</p>
+        <div class="preloader-bar-wrap">
+          <div id="preloader-bar" class="preloader-bar"></div>
+        </div>
+        <div class="preloader-meta">
+          <span id="preloader-status">Initializing world…</span>
+          <span id="preloader-percent">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Awwwards-Grade Minimal Warm-Glass HUD -->
+    <div id="hud" class="hud hidden">
+      <!-- Top-left: Zone Badge stacked over compact Speedometer & Boost bar -->
+      <div class="hud-top-left">
+        <div class="glass-pill zone-pill">
+          <span class="zone-dot"></span>
+          <span class="brand-name">AYUSH</span>
+          <span class="brand-sep">/</span>
+          <span id="hud-zone" class="brand-zone">SPAWN</span>
+        </div>
+        <div class="glass-pill speed-pill" title="Speed & Turbo Boost">
+          <span id="hud-speed" class="speed-num">0</span>
+          <span class="speed-unit">KM/H</span>
+          <div class="boost-track">
+            <div id="hud-boost-fill" class="boost-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top-right: Unified floating control bar -->
+      <div class="hud-top-right">
+        <div class="control-bar">
+          <!-- Compact 6-Vehicle Garage Switcher (V to cycle) -->
+          <div class="garage-wrap">
+            <button id="btn-garage" class="bar-btn garage-btn" type="button" aria-haspopup="menu" aria-expanded="false" title="Switch vehicle (V)">
+              <span class="garage-dot" aria-hidden="true"></span>
+              <span id="garage-label">Desert Viper</span>
+              <span class="bar-kbd">V</span>
+            </button>
+            <div id="garage-menu" class="teleport-menu garage-menu hidden" role="menu"></div>
+          </div>
+
+          <span class="bar-divider" aria-hidden="true"></span>
+
+          <!-- Teleport Dropdown -->
+          <div class="teleport-wrap">
+            <button id="btn-teleport" class="bar-btn" type="button" aria-haspopup="menu" aria-expanded="false">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="3 11 22 2 13 21 11 13 3 11" />
+              </svg>
+              <span>Teleport</span>
+            </button>
+            <div id="teleport-menu" class="teleport-menu hidden" role="menu"></div>
+          </div>
+
+          <span class="bar-divider" aria-hidden="true"></span>
+
+          <!-- Reset Car -->
+          <button id="btn-reset" class="bar-btn bar-icon-label" type="button" title="Reset car (R)" aria-label="Reset car">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span class="bar-kbd">R</span>
+          </button>
+
+          <!-- Mute / Unmute -->
+          <button id="btn-mute" class="bar-btn bar-icon-only" type="button" title="Toggle audio" aria-label="Toggle audio">
+            <svg id="icon-sound-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom-center: Interactive Pad Prompt -->
+      <div id="pad-prompt" class="pad-prompt hidden" role="button" tabindex="0">
+        <span class="pad-enter-badge">ENTER</span>
+        <span id="pad-prompt-title" class="pad-prompt-text">Open Project</span>
+      </div>
+
+      <!-- Bottom-left: Minimal fading keycap controls hint -->
+      <div id="controls-hint" class="controls-hint">
+        <span class="hint-chip"><kbd>WASD</kbd> Drive</span>
+        <span class="hint-chip"><kbd>SHIFT</kbd> Boost</span>
+        <span class="hint-chip"><kbd>SPACE</kbd> Drift</span>
+        <span class="hint-chip"><kbd>V</kbd> Switch</span>
+        <span class="hint-chip"><kbd>R</kbd> Reset</span>
+      </div>
+    </div>
+
+    <!-- Mobile Touch Controls (auto-detected on touch devices) -->
+    <div id="mobile-controls" class="mobile-controls hidden" aria-hidden="true">
+      <div class="touch-left">
+        <button id="touch-left" class="touch-btn" type="button" aria-label="Steer left">◀</button>
+        <button id="touch-right" class="touch-btn" type="button" aria-label="Steer right">▶</button>
+      </div>
+      <div class="touch-right">
+        <div class="touch-row">
+          <button id="touch-horn" class="touch-btn touch-small" type="button" aria-label="Horn">📯</button>
+          <button id="touch-drift" class="touch-btn touch-small" type="button" aria-label="Drift">DRIFT</button>
+          <button id="touch-boost" class="touch-btn touch-boost" type="button" aria-label="Boost">BOOST</button>
+        </div>
+        <div class="touch-row">
+          <button id="touch-brake" class="touch-btn touch-pedal" type="button" aria-label="Brake or reverse">BRAKE</button>
+          <button id="touch-gas" class="touch-btn touch-pedal touch-gas" type="button" aria-label="Accelerate">GAS</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Premium Glassmorphic Modal -->
+    <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-card">
+        <div class="modal-header-bar">
+          <span class="modal-esc-hint"><kbd>ESC</kbd> to close</span>
+          <button id="modal-close" class="modal-close" type="button" aria-label="Close modal">×</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

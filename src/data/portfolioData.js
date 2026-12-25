@@ -1,0 +1,327 @@
+/**
+ * Centralized portfolio data, expanded world layout coordinates, projects,
+ * skills, current focus, and socials for Ayush's 3D Interactive Portfolio.
+ */
+
+export const PROFILE = {
+  name: 'Ayush',
+  displayName: 'AYUSH',
+  age: 15,
+  location: 'India',
+  tagline: 'Linux Customizer · Cybersecurity Learner · Short-form Tech Creator',
+  bio: 'Minimalist Arch Linux & Hyprland enthusiast who builds clean, zero-bloat environments from scratch. Currently exploring cybersecurity fundamentals, network analysis, and automated short-form tech content.',
+  githubHandle: 'laustor',
+  githubUrl: 'https://github.com/laustor',
+  devHandle: 'dvlpr-ayuxhh',
+  instagramHandle: '_initc',
+  instagramDisplay: '@_initc',
+  instagramUrl: 'https://instagram.com/_initc',
+  instagramSubtitle: 'DM for collabs, Linux ricing & tech',
+  youtubeName: 'Redbecoz',
+  youtubeUrl: 'https://www.youtube.com/@Redbecoz',
+  youtubeDescription:
+    'Creating 30–40 second tech & AI-edited Shorts/Reels covering Arch Linux, Rust, and automated video pipelines.',
+};
+
+export const WORLD_BOUNDS = {
+  minX: -116,
+  maxX: 116,
+  minZ: -124,
+  maxZ: 64,
+};
+
+export const WORLD_SPAWN = {
+  position: { x: 0, y: 1.05, z: 30 },
+  rotationY: Math.PI, // Faces -Z toward AYUSH blocks & Crossroads
+};
+
+export const TELEPORT_ZONES = [
+  {
+    id: 'spawn',
+    label: 'Spawn',
+    shortDesc: 'Hero & AYUSH Blocks',
+    position: { x: 0, y: 1.1, z: 30 },
+    rotationY: Math.PI,
+    bounds: { minX: -32, maxX: 32, minZ: 2, maxZ: 54 },
+  },
+  {
+    id: 'projects',
+    label: 'Projects',
+    shortDesc: 'Projects Alley (4 Builds)',
+    position: { x: -24, y: 1.1, z: -14 },
+    rotationY: -Math.PI / 2,
+    bounds: { minX: -116, maxX: -18, minZ: -38, maxZ: 4 },
+  },
+  {
+    id: 'skills',
+    label: 'Skills',
+    shortDesc: 'Skills & Current Focus',
+    position: { x: 24, y: 1.1, z: -14 },
+    rotationY: Math.PI / 2,
+    bounds: { minX: 18, maxX: 116, minZ: -38, maxZ: 12 },
+  },
+  {
+    id: 'north-plaza',
+    label: 'North Plaza',
+    shortDesc: 'Central Junction',
+    position: { x: 0, y: 1.1, z: -56 },
+    rotationY: Math.PI,
+    bounds: { minX: -18, maxX: 18, minZ: -76, maxZ: -44 },
+  },
+  {
+    id: 'contact',
+    label: 'Contact',
+    shortDesc: 'Instagram @_initc',
+    position: { x: 0, y: 1.1, z: -84 },
+    rotationY: Math.PI,
+    bounds: { minX: -22, maxX: 22, minZ: -124, maxZ: -76 },
+  },
+  {
+    id: 'redbecoz',
+    label: 'Redbecoz',
+    shortDesc: 'YouTube & Socials',
+    position: { x: -26, y: 1.1, z: -62 },
+    rotationY: -Math.PI / 2,
+    bounds: { minX: -76, maxX: -18, minZ: -94, maxZ: -40 },
+  },
+  {
+    id: 'playground',
+    label: 'Playground',
+    shortDesc: 'Bowling, Ramps & Wall',
+    position: { x: 24, y: 1.1, z: -62 },
+    rotationY: Math.PI / 2,
+    bounds: { minX: 18, maxX: 96, minZ: -98, maxZ: -44 },
+  },
+];
+
+export const PROJECTS = [
+  {
+    id: 'ayuxhdots2',
+    title: 'Ayuxhdots2',
+    subtitle: 'Minimal Arch Linux + Hyprland Dotfiles',
+    repoLabel: 'github.com/laustor/Ayuxhdots2',
+    url: 'https://github.com/laustor/Ayuxhdots2',
+    accent: '#E86A33',
+    tags: ['Arch Linux', 'Hyprland', 'Waybar', 'Bash', 'Fastfetch'],
+    badge: '~700 MB IDLE RAM',
+    iconKey: 'archlinux',
+    iconCdn: 'https://cdn.simpleicons.org/archlinux/e86a33',
+    summary:
+      'Public, minimal Arch Linux + Hyprland dotfiles repository engineered for an anti-bloat, low-latency workflow.',
+    highlights: [
+      'Custom wallpaper & night-light selectors (hyprpaper-pick.sh, wlsunset-menu.sh)',
+      'Refined Waybar status bar layouts and custom Fastfetch configuration',
+      'Automated install script for fast, reproducible setups',
+      'Screenshot preview grid documenting the complete desktop environment',
+    ],
+    x: -34,
+    z: -28,
+    padZ: -20.5,
+  },
+  {
+    id: 'power-menu',
+    title: 'Event-Driven Power Profile Menu',
+    subtitle: 'power-menu.sh — Zero-Daemon Switcher',
+    repoLabel: 'power-menu.sh',
+    url: 'https://github.com/laustor',
+    accent: '#F4A261',
+    tags: ['Bash', 'fuzzel', 'mpv', 'ffmpeg', 'systemd'],
+    badge: 'ZERO DAEMON',
+    iconKey: 'gnubash',
+    iconCdn: 'https://cdn.simpleicons.org/gnubash/f4a261',
+    summary:
+      'Lightweight fuzzel + power-profiles-daemon + mpv script to switch between performance, balanced, and power-saver modes with custom fade-processed audio feedback via ffmpeg.',
+    highlights: [
+      'Zero background daemon — runs on demand via keybind and exits cleanly',
+      'Instant mode switching: Performance, Balanced, and Power-Saver',
+      'Custom fade-processed audio feedback crafted with ffmpeg and played via mpv',
+      'Clean fuzzel UI built to blend seamlessly with minimalist Wayland desktops',
+    ],
+    x: -54,
+    z: -28,
+    padZ: -20.5,
+  },
+  {
+    id: 'my-portfolio',
+    title: 'Personal Portfolio',
+    subtitle: 'my-portfolio — Static Web Build',
+    repoLabel: 'my-portfolio · GitHub + Vercel',
+    url: 'https://github.com/laustor',
+    accent: '#E86A33',
+    tags: ['HTML/CSS/JS', 'GitHub', 'Vercel', 'Static Site'],
+    badge: 'VERCEL DEPLOY',
+    iconKey: 'vercel',
+    iconCdn: 'https://cdn.simpleicons.org/vercel/e86a33',
+    summary:
+      'Clean static portfolio site versioned on GitHub and deployed globally with zero-config builds on Vercel.',
+    highlights: [
+      'Fast, lightweight static architecture with zero backend overhead',
+      'Automated preview & production deployments via GitHub + Vercel',
+      'Focused on crisp typography, responsiveness, and instant load speed',
+    ],
+    x: -74,
+    z: -28,
+    padZ: -20.5,
+  },
+  {
+    id: 'fluxon-storm',
+    title: 'fluxon Storm',
+    subtitle: 'Educational CLI Network Load-Testing Simulator',
+    repoLabel: 'Author handle: dvlpr-ayuxhh',
+    url: 'https://github.com/laustor',
+    accent: '#F4A261',
+    tags: ['CLI', 'Networking', 'Cybersecurity', 'Education'],
+    badge: 'SIMULATOR',
+    iconKey: 'wireshark',
+    iconCdn: 'https://cdn.simpleicons.org/wireshark/f4a261',
+    summary:
+      'Custom educational CLI network load-testing simulator built for hands-on learning about throughput, concurrency, and network resilience.',
+    highlights: [
+      'Designed strictly for safe, educational networking experimentation',
+      'Clean terminal output for observing request rates and latency behavior',
+      'Authored under handle dvlpr-ayuxhh as part of cybersecurity study',
+    ],
+    x: -94,
+    z: -28,
+    padZ: -20.5,
+  },
+];
+
+export const SKILLS = [
+  {
+    id: 'os-wm',
+    title: 'OS & Window Managers',
+    accent: '#E86A33',
+    iconKey: 'linux',
+    iconCdn: 'https://cdn.simpleicons.org/linux/faf3e8',
+    items: [
+      'Arch Linux',
+      'Hyprland (Wayland)',
+      'Waybar',
+      'Fuzzel',
+      'Mako',
+      'Hyprpaper',
+      'wlsunset',
+      'systemd',
+    ],
+    description:
+      'Building lean, keyboard-driven Arch Linux & Wayland setups tuned for clarity and ultra-low memory usage.',
+    x: 34,
+    z: -28,
+    padZ: -20.5,
+  },
+  {
+    id: 'dev-tools',
+    title: 'Scripting & Dev Tools',
+    accent: '#F4A261',
+    iconKey: 'python',
+    iconCdn: 'https://cdn.simpleicons.org/python/faf3e8',
+    items: [
+      'Bash / Shell scripting',
+      'Lua (Hyprland config)',
+      'Python',
+      'Git & GitHub CLI (gh)',
+      'Zed editor',
+      'Vercel',
+    ],
+    description:
+      'Practical scripting, dotfile automation, fast editors, and clean static deployment pipelines.',
+    x: 50,
+    z: -28,
+    padZ: -20.5,
+  },
+  {
+    id: 'media-auto',
+    title: 'Audio / Video & Automation',
+    accent: '#E86A33',
+    iconKey: 'ffmpeg',
+    iconCdn: 'https://cdn.simpleicons.org/ffmpeg/faf3e8',
+    items: [
+      'ffmpeg',
+      'mpv',
+      'yt-dlp',
+      'Whisper',
+      'Remotion',
+      'HyperFrames',
+    ],
+    description:
+      'Automated short-form tech video pipelines combining CLI media tools, transcription, and programmatic editing.',
+    x: 66,
+    z: -28,
+    padZ: -20.5,
+  },
+  {
+    id: 'cyber-net',
+    title: 'Cybersecurity & Networking',
+    accent: '#F4A261',
+    iconKey: 'wireshark',
+    iconCdn: 'https://cdn.simpleicons.org/wireshark/faf3e8',
+    items: [
+      'Wireshark (packet analysis)',
+      'OSINT fundamentals',
+      'Network load-testing concepts',
+      'Linux system administration',
+    ],
+    description:
+      'Hands-on exploration of how packets move, how systems defend themselves, and ethical cybersecurity fundamentals.',
+    x: 82,
+    z: -28,
+    padZ: -20.5,
+  },
+];
+
+export const CURRENT_FOCUS = {
+  id: 'current-focus',
+  title: 'Currently Focused On',
+  accent: '#F4A261',
+  bullets: [
+    'Deepening hands-on skills in Linux administration, networking, and ethical cybersecurity.',
+    'Refining minimal desktop workflows and building small, practical CLI/shell utilities.',
+    'Growing tech content creation with consistent daily practice.',
+  ],
+  x: 58,
+  z: 2,
+  padZ: -6.5,
+};
+
+export const SOCIALS = [
+  {
+    id: 'social-github',
+    title: 'GitHub',
+    handle: 'laustor',
+    url: 'https://github.com/laustor',
+    accent: '#1C1917',
+    highlight: '#E86A33',
+    iconKey: 'github',
+    iconCdn: 'https://cdn.simpleicons.org/github/faf3e8',
+    description: 'Open-source dotfiles, shell utilities, and web builds by Ayush.',
+    x: -56,
+    z: -48,
+  },
+  {
+    id: 'social-dev',
+    title: 'Dev Handle',
+    handle: 'dvlpr-ayuxhh',
+    url: 'https://github.com/laustor',
+    accent: '#1C1917',
+    highlight: '#F4A261',
+    iconKey: 'terminal',
+    iconCdn: 'https://cdn.simpleicons.org/gnubash/faf3e8',
+    description: 'Developer identity behind fluxon Storm and Linux/CLI experiments.',
+    x: -44,
+    z: -48,
+  },
+  {
+    id: 'social-youtube',
+    title: 'YouTube',
+    handle: 'Redbecoz',
+    url: 'https://www.youtube.com/@Redbecoz',
+    accent: '#1C1917',
+    highlight: '#D94436',
+    iconKey: 'youtube',
+    iconCdn: 'https://cdn.simpleicons.org/youtube/faf3e8',
+    description: '30–40 second tech & AI-edited Shorts/Reels on Arch Linux, Rust, and automated video pipelines.',
+    x: -32,
+    z: -48,
+  },
+];
